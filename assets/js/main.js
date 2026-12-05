@@ -4,7 +4,7 @@ const CONFIG = {
   // Webhook de PRODUCCIÓN de n8n que recibe el formulario de contacto.
   // Solo recibe datos si el workflow está activo en n8n.
   // Para pruebas, usa la URL con "/webhook-test/" y pon n8n en "Listen for test event".
-  contactWebhook: 'https://danieltest.app.n8n.cloud/webhook/58aa7781-8727-4aaf-8c51-b2b4e94a3064'
+  contactWebhook: 'https://script.google.com/macros/s/AKfycbzN5gC9-84j9uLD71g3aI0tUdh-Dqza1SSBaswBB9sqpj8ewqNUADR8XvMvywKEcTiD/exec'
 };
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -318,8 +318,8 @@ function initContactForm() {
     send.disabled = true;
     card.classList.add('fly');
     try {
-      // URL-encoded + no-cors: petición "simple", sin preflight CORS, llega a n8n
-      // aunque el webhook no devuelva cabeceras CORS. n8n lo recibe en body.name, body.email…
+      // URL-encoded + no-cors: petición "simple", sin preflight CORS. Llega a Google Apps Script
+      // (doPost, e.parameter.name, e.parameter.email…), que la guarda en Google Sheets.
       await Promise.all([
         fetch(CONFIG.contactWebhook, { method: 'POST', mode: 'no-cors', body: data }),
         new Promise((r) => setTimeout(r, reduceMotion() ? 0 : 900))

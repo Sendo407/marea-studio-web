@@ -48,8 +48,9 @@ Clases en `index.html`, activadas por `initReveals()` en `main.js` (añade `.rvo
 
 ## Formulario de contacto
 
-Envía a n8n (`CONFIG.contactWebhook` en `main.js`) como `application/x-www-form-urlencoded` con `mode: 'no-cors'`, para no depender de CORS. Desde 2026-11-23 es un formulario clásico (nombre*, email*, negocio, servicios en chips, mensaje) con la postal al lado. Campos que envía: `request` (siempre "Reunión gratuita"), `name`, `company`, `email`, `service` (los chips elegidos, separados por comas: Diseño web, Publicidad digital, Posicionamiento SEO, Social Media, Estrategia digital, Email marketing, Aún no lo sé), `message`, `privacy` (casilla obligatoria), `source`, `page`, `sentAt`. Ya no hay teléfono. Incluye honeypot `website` anti-spam.
-- Desde 2026-11-23 la URL es la de **producción** (`/webhook/`): solo recibe datos si el workflow está activo en n8n. Para pruebas, la de test es la misma con `/webhook-test/`.
+Desde 2026-12-05 envía a **Google Apps Script** (`CONFIG.contactWebhook` en `main.js`, URL de aplicación web terminada en `/exec`), que guarda cada solicitud como fila en un Google Sheet de la cuenta maraebluestudio@gmail.com (pestaña "Solicitudes", con estado y notas; pestaña "Reuniones" a mano) y manda un email de aviso. Sustituye a n8n + Supabase, que quedan sin usar. El código del script está fuera del repo, en `../base-de-datos/google-sheets-apps-script.gs`; si se cambia, hay que publicar una versión nueva en la misma implementación (Implementar → Gestionar implementaciones → editar → Nueva versión) para no cambiar la URL.
+
+Se envía como `application/x-www-form-urlencoded` con `mode: 'no-cors'`, para no depender de CORS. Formulario clásico (nombre*, email*, negocio, servicios en chips, mensaje) con la postal al lado. Campos: `request` (siempre "Reunión gratuita"), `name`, `company`, `email`, `service` (chips separados por comas: Diseño web, Publicidad digital, Posicionamiento SEO, Social Media, Estrategia digital, Email marketing, Aún no lo sé), `message`, `privacy` (casilla obligatoria), `source`, `page`, `sentAt`. Sin teléfono. Incluye honeypot `website` anti-spam (se comprueba en la web y en el script).
 
 ## Mensaje de marca (desde 2026-11-20)
 
