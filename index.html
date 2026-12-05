@@ -43,11 +43,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400;600;700&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261205-1">
-<script src="assets/js/main.js?v=20261205-1" defer></script>
+<link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261205-2">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261205-2">
+<link rel="stylesheet" href="assets/css/cookies.css?v=20261205-2">
+<script src="assets/js/cookies.js?v=20261205-2" defer></script>
+<script src="assets/js/main.js?v=20261205-2" defer></script>
 </head>
 <body>
 <div class="ms" id="top">
@@ -460,7 +462,8 @@
               <textarea id="c-msg" name="message" placeholder="Cuéntanos qué tienes en mente…"></textarea>
             </div>
           </div>
-          <label class="ct-consent"><input type="checkbox" name="privacy" value="aceptada" required="required"><span>He leído y acepto la <a href="#contacto">[política de privacidad]</a>.</span></label>
+          <label class="ct-consent"><input type="checkbox" name="privacy" value="aceptada" required="required"><span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+          <p class="ct-info"><b>Protección de datos.</b> Responsable: [NOMBRE Y APELLIDOS] (Marae Blue Studio). Finalidad: responder a tu solicitud y organizar la reunión o el presupuesto. Legitimación: tu propia solicitud. Destinatarios: no se ceden a nadie; se guardan en servicios de Google. Derechos: acceso, rectificación, supresión y otros, escribiendo a <a href="mailto:maraebluestudio@gmail.com">maraebluestudio@gmail.com</a>. <a href="privacidad.html" target="_blank" rel="noopener">Más información</a>.</p>
           <div class="ct-hp" aria-hidden="true"><label for="c-web">No rellenes este campo</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <p class="ct-error" role="alert" data-ct-error hidden></p>
           <button class="btn btn-studio cf-send" type="submit">Enviar mensaje
@@ -540,7 +543,13 @@
   </div>
   <div class="ft-word" aria-hidden="true"><span class="ft-l" style="--i: 0">M</span><span class="ft-l" style="--i: 1">A</span><span class="ft-l" style="--i: 2">R</span><span class="ft-l" style="--i: 3">A</span><span class="ft-l" style="--i: 4">E</span><span class="ft-sp"></span><span class="ft-l" style="--i: 6">B</span><span class="ft-l" style="--i: 7">L</span><span class="ft-l" style="--i: 8">U</span><span class="ft-l" style="--i: 9">E</span></div>
   <div class="wrap ft-legal">
-    <span>[Aviso legal · Privacidad · Cookies]</span>
+    <nav class="ft-legal-links" aria-label="Legal">
+      <span>© 2026 Marae Blue Studio</span>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="cookies.html">Cookies</a>
+      <button type="button" data-cookie-settings>Configurar cookies</button>
+    </nav>
     <a class="sf-up" href="#inicio">Volver arriba
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg>
     </a>

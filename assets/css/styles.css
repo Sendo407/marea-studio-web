@@ -1757,3 +1757,12 @@ html.has-cursor input:not([type="radio"]):not([type="checkbox"]),html.has-cursor
 @media (min-width: 1201px) and (max-width: 1360px){.topbar.island .navlinks{gap:14px}.topbar.island .nl{letter-spacing:0.06em}}
 /* "Estar presentes…": no se desplaza con el scroll (solo se van encendiendo las palabras) */
 .svx-win-lead,.svx-win-lead .lw{transform:none !important}
+
+/* LEGAL (2026-12-05): información básica bajo la casilla del formulario y enlaces del pie */
+.ct-info{margin:-4px 0 0;font-size:12px;line-height:1.55;color:#5c6170}
+.ct-info b{font-weight:600;color:#24262c}
+.ct-info a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ct-info a:hover{color:#B4532A}
+.ft-legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.ft-legal-links a,.ft-legal-links button{display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;font:inherit;color:#B9BCC4;text-decoration:none;cursor:pointer;transition:color 160ms var(--ease)}
+.ft-legal-links a:hover,.ft-legal-links button:hover{color:#E8743B}

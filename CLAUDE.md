@@ -7,7 +7,11 @@ Web de Marae Blue Studio (antes Marea Studio), agencia de marketing digital. Sit
 ```
 index.html              Página única (diseño v2, actualizado 2026-11-23): hero · 01 servicios (#servicios, con #s-web, #s-ads, #s-seo, #s-social, #s-estrategia, #s-email) · 02 por qué Marae (#porque: texto, equipo pequeño, carrusel "Nos diferencia" y bento) · foto mesa · 03 cómo trabajamos (#nosotros / #metodo, con globo y "Para todo tipo de negocio") · 04 FAQ en chat (#faq) · 05 contacto (#contacto: presupuesto sin compromiso, formulario y postal con sello de lacre) · pie (#pie)
 assets/css/styles.css   Estilos del diseño v2 + añadidos al final (privacidad del formulario, cursor propio y "Ajustes responsive")
-assets/js/main.js       Modo claro/oscuro (se guarda en localStorage `marae-mode`), música generada con Web Audio (solo al pulsar), menú (desplegable de servicios y menú móvil), frases que se encienden palabra a palabra (`data-lw`), carrusel, FAQ en chat, formulario → n8n con postal en directo, animaciones de scroll, parallax del hero y del pie, gráfica de "Resultados", red de "Cómo trabajamos" en móvil, cursor propio, desplazamiento suave
+aviso-legal.html, privacidad.html, cookies.html   Páginas legales (2026-12-05). Se generan con ../herramientas/generar-legales.py (cabecera y pie comunes): editar el texto allí y volver a ejecutarlo
+assets/css/legal.css    Estilos de las páginas legales
+assets/css/fonts.css, assets/fonts/   Fuentes alojadas en la web (Bebas Neue, Antonio, Montserrat; latin y latin-ext). No volver a cargar Google Fonts: envía la IP de los visitantes a Google
+assets/js/cookies.js, assets/css/cookies.css   Banner de cookies. `GA_ID` arriba del archivo: vacío = sin Analytics y sin banner; con un ID G-… el banner pide permiso y solo entonces carga Google Analytics
+assets/js/main.js       Modo claro/oscuro (se guarda en localStorage `marae-mode`), música generada con Web Audio (solo al pulsar), menú (desplegable de servicios y menú móvil), frases que se encienden palabra a palabra (`data-lw`), carrusel, FAQ en chat, formulario → Google Sheets con postal en directo, animaciones de scroll, parallax del hero y del pie, gráfica de "Resultados", red de "Cómo trabajamos" en móvil, cursor propio, desplazamiento suave
 assets/img/             Fotos del diseño (hero-mar, svc-*, mesa-equipo…), logotipo (logo-marae-blue.svg), sello (sello.svg) y olas/islas en SVG
 favicon.*, apple-touch-icon.png, site.webmanifest   Iconos
 CNAME, robots.txt, sitemap.xml   Dominio propio y SEO (actualizar `lastmod` del sitemap al publicar cambios grandes)
@@ -16,7 +20,7 @@ design-tokens.json      Sistema de diseño "Marae Blue Studio" (colores, tipogra
 ```
 Para verla en local: `python3 -m http.server 8000` y abrir http://localhost:8000.
 
-**Caché:** `index.html` carga `styles.css?v=…` y `main.js?v=…`. Cada vez que cambies el CSS o el JS, sube ese número (p. ej. `20261119-2`) para que los navegadores no usen la versión antigua.
+**Caché:** `index.html` y las páginas legales cargan `styles.css`, `fonts.css`, `cookies.css`, `legal.css`, `cookies.js` y `main.js` con `?v=…`. Cada vez que cambies el CSS o el JS, sube ese número (p. ej. `20261119-2`) para que los navegadores no usen la versión antigua.
 
 ## Diseño v2 (desde 2026-11-22)
 
@@ -75,9 +79,9 @@ Inspirado en la estructura de agenciaicaro.com, con la paleta propia:
 ## Pendiente
 
 - Datos de contacto (desde 2026-11-23): email maraebluestudio@gmail.com, Madrid (España), Instagram @maraebluemarketing. LinkedIn todavía no existe: no ponerlo hasta que lo haya.
-- Contenido real en los [corchetes]: proyectos e imágenes, textos legales (aviso legal, privacidad, cookies).
+- Contenido real en los [corchetes]: proyectos e imágenes. Datos del titular `[NOMBRE Y APELLIDOS]`, `[NIF]` y `[DOMICILIO]` en las páginas legales, el texto bajo el formulario (`.ct-info`) y `../legal/registro-actividades-tratamiento.md`.
+- Legal (2026-12-05): titular provisional = persona física (aún no es autónomo ni hay marca registrada). Al darse de alta, actualizar los datos. Si se añade newsletter o publicidad por email, hace falta una casilla de consentimiento aparte (LSSI art. 21). Cualquier herramienta nueva que cargue algo de terceros (píxeles, mapas, vídeos, chats) va en `cookies.js` como categoría con consentimiento y en la política de cookies.
 - Archivos .woff2 de Agrandir Wide (licencia web de Pangram Pangram) → `@font-face` en `styles.css`.
 - Foto del hero a mayor resolución (la actual mide 740 px de ancho) y comprobar su licencia.
 - SEO: en `<head>` van título, descripción, canonical, Open Graph y una ficha JSON-LD `ProfessionalService` (email, Madrid, Instagram). Si cambian los datos de contacto, actualizarlos también ahí.
-- Páginas legales (aviso legal, privacidad, cookies). El formulario enlaza a una [política de privacidad] que aún no existe.
 - FAQ: respuesta sobre permanencia.

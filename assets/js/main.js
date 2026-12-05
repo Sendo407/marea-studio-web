@@ -1,9 +1,8 @@
 /* Marae Blue Studio — interacciones de la web (diseño v2, 2026-11-23) */
 
 const CONFIG = {
-  // Webhook de PRODUCCIÓN de n8n que recibe el formulario de contacto.
-  // Solo recibe datos si el workflow está activo en n8n.
-  // Para pruebas, usa la URL con "/webhook-test/" y pon n8n en "Listen for test event".
+  // Aplicación web de Google Apps Script que guarda el formulario en Google Sheets
+  // (código en ../base-de-datos/google-sheets-apps-script.gs, fuera del repo).
   contactWebhook: 'https://script.google.com/macros/s/AKfycbzN5gC9-84j9uLD71g3aI0tUdh-Dqza1SSBaswBB9sqpj8ewqNUADR8XvMvywKEcTiD/exec'
 };
 
